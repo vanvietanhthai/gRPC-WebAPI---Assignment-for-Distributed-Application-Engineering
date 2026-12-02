@@ -1,0 +1,40 @@
+syntax = "proto2";
+package de.tub;
+option java_package = "de.tub";
+
+message AskForTaskRequest {
+  optional string email =1;
+  optional string matrikelNr =2;
+}
+
+message Task {
+  optional uint32 subTaskId = 2;
+  optional int32 firstNumber = 3;
+  optional int32 secondNumber = 4;
+  optional string operation = 5;
+}
+
+message AskForTaskResponse {
+  repeated Task subTasks = 1;
+}
+
+message Solution {
+  optional uint32 subTaskId = 1;
+  optional int32 solution = 3;
+}
+
+message SolutionRequest {
+  optional int32 check= 1;
+  repeated Solution solutions = 2;
+  repeated Task unDoTask = 3;
+}
+
+message SolutionResponse {
+  optional string success_message = 1;
+  repeated Solution autoSolution = 2;
+}
+
+service MyService{
+  rpc CreateMathTask(AskForTaskRequest) returns (AskForTaskResponse);
+  rpc SolveMathTask(SolutionRequest) returns (SolutionResponse);
+}
